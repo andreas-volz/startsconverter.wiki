@@ -1,4 +1,4 @@
-This documentation explains the high level view on StarCraft Tileset structure. There're lot of information to find about the detailed structure of the data files. The implementation for StarTS is done in Kaitai. For details please take a look into the Kaitai files (or generated documentation). For beginners it's hard to understand the big picture how the single data files work together. So here is a brief explanation. I marked the files with "Dict" and "Array" to give some hints about the structure. You've to udnerstand the structure in detail to udnerstand the meaning.
+This documentation explains the high level view on StarCraft Tileset structure. There're lot of information to find about the detailed structure of the data files. The implementation for StarTS is done in Kaitai. For details please take a look into the Kaitai files (or generated documentation). For beginners it's hard to understand the big picture how the single data files work together. So here is a brief explanation. I marked the files with "Dict" and "Array" to give some hints about the structure.
 
 [[/images/drawio/tilesets.drawio.png]]
 
