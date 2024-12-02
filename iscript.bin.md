@@ -1,6 +1,6 @@
 Documentation for iscript.bin. The implementation is developed as parser without kaitai support. The implementation was to difficult for the kaitai parser logic.
 
-TODO: The names aren't 100% aligned with the implementation as I documented this after before finishing the implementation. 
+**TODO:** The names aren't 100% aligned with the implementation as I documented this after before finishing the implementation. 
 
 [[/images/drawio/iscript_bin.drawio.png]]
 
