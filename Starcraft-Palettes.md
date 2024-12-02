@@ -23,17 +23,17 @@ There are basically three different palette types in Starcraft which will be exp
 The game\\tunit.pcx is a good example to explain the PCX Palette. It's just not really used inside of Stargus as player coloring in a Stratagus engine feature. But this is no problem. It is the same concept with each palette.
 
 So here you see how the PCX file looks like in Gimp (left part) with the palette windows (right part) opened:
-![tunit_pcx.png](https://github.com/andreas-volz/startsconverter/wiki/images/tunit_pcx.png)
+[[/images/tunit_pcx.png]]
 
 The concept in Starcraft is pretty interesting. All PCX palettes share some areas in the data which always contain the same RGB information. So for those areas it has no difference which palette is used. Other palette indices have a special meaning which is explained later. But in this example about unit coloring the magic indices are from #8 to #15 in the palette. The following picture will show you a Gimp mock-up what happens in the engine (or startool). It basically copies the image position (here the red unit) colors from their respective position into the palette position. To copy which color to which place is somehow very magic and will be documented below as far as known and relevant for stargus.
 
-![tunit_map.png](https://github.com/andreas-volz/startsconverter/wiki/images/tunit_map.png)
+[[/images/tunit_map.png]]
 
 In the context of startool classes this is realized by this function call Pcx::mapIndexPalette().
 
 Following image shows how startool could use this mechanism to generate the same Grp with helo of the same PCX palette using the mapIndexPalette() call which unit color is generated. As said before this is a bad example in Stratagus as it's not used in this example, but good to explain the concept.
 
-![marine_mapping.png](https://github.com/andreas-volz/startsconverter/wiki/images/marine_mapping.png)
+[[/images/marine_mapping.png]]
 
 There are several magic positions in the palette which have a special meaning.
 
@@ -70,13 +70,13 @@ According to the amount of missing health/shields, these pixels are remapped to 
 ### PCX2D Palette
 The basic concept is similar as with normal PCX palettes. The pixel position in the image data is used to remap the palette and so generate a new palette to export GRP images. The difference here is that a second dimension is used to generate some "blending effect" with the background pixels. This is called "pre-multiplied alpha" effect.
 
-![ofire.png](https://github.com/andreas-volz/startsconverter/wiki/images/ofire.png)
+[[/images/ofire.png]]
 
 The game basically samples the pixel indices of the terrain/units/images beneath it and cross-references them with those of the GRP image. For example, if one pixel on the GRP image is index 8 in the GRP, and the visible pixel beneath is index 64, the game will use the color found at Row 8 Column 65 in ofire.pcx. The game will reference the palette index of that pixel in ofire.pcx to color the pixel in-game according to the color found at that index number in the tileset palette. For more details about the algorithm please check the source code.
 
 The Stratagus engine doesn't have an implementation to support that feature of palette based alpha blending simulation effect. But it offers a much more flexible feature with RGBA image blending. First see here an example of a generated alpha transparent explosion.
 
-![explosion_alpha.png](https://github.com/andreas-volz/startsconverter/wiki/images/explosion_alpha.png)
+[[/images/explosion_alpha.png]]
 
 As there is not a 100% correct formula to do a "un-pre-multiply" calculation a pretty good algorithm is implemented in startool to calculate a alpha effect by first applying a maximum brightness and then blending against a reference color (here: black). Afterwards the image is saved as real RGBA data image. The advantage is that this image could be blend over each background and not limited to the pre-multiplied pixel of the PCX2D palette.
 
