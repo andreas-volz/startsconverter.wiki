@@ -54,6 +54,8 @@ There are several magic positions in the palette which have a special meaning.
 
 Transparent pixels are encoded direct in the GRP format itself and not the palette mapping.
 
+## Wireframe palettes
+
 The *fram.grp images are colored with palette indexes #192-#193 for the shields outline, #208-#211 for the normal wireframe style (with random coloring), and #216-#219 for the heatmap style (like zerg).
 
 According to the amount of missing health/shields, these pixels are remapped to the following positions in twire.pcx (beginning with full HP from the left):
